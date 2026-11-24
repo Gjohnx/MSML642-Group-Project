@@ -93,12 +93,28 @@ def summarize(episodes):
     summary["rediscovery_rate"] = rediscovery_rate
     summary["mean_return"] = mean_of(returns)
     summary["detection_rate"] = mean_of(detected)
-    summary["mean_shielded_rate"] = mean_of(
-        e["shielded_steps"]/e["steps"] for e in episodes if e.get("steps") and "shielded_steps" in e)
+    summary["mean_shielded_rate"] = mean_of(step_shares(episodes, "shielded_steps"))
     summary["mean_search_override_rate"] = mean_of(
-        e["search_steps"]/e["steps"] for e in episodes if e.get("steps") and "search_steps" in e)
-    summary["mean_recovery_events"] = mean_of(e.get("recovery_events") for e in episodes)
+        step_shares(episodes, "search_steps")
+    )
+    recoveries = []
+    for episode in episodes:
+        recoveries.append(episode.get("recovery_events"))
+    summary["mean_recovery_events"] = mean_of(recoveries)
     return summary
+
+
+# share of each episode's steps counted under key
+# episodes with no steps, or from older reports without the key, are skipped
+def step_shares(episodes, key):
+    shares = []
+    for episode in episodes:
+        if not episode.get("steps"):
+            continue
+        if key not in episode:
+            continue
+        shares.append(episode[key] / episode["steps"])
+    return shares
 
 
 # builds the report saved next to each run

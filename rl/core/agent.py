@@ -6,15 +6,22 @@ Epsilon-greedy over 4 primitive actions, random tie-breaking, no bootstrap on
 terminal transitions, linear epsilon decay over episodes.
 """
 
-import os
 import hashlib
 import io
 import json
+import os
 import tempfile
 import warnings
 from pathlib import Path
 
 import numpy as np
+
+# checkpoint file format
+CHECKPOINT_FORMAT_VERSION = 1
+STATE_ENCODING_VERSION = 1
+DEFAULT_STALL_BINS = [10, 30]
+DEFAULT_ODOMETRY_CELL_M = 1.0
+DEFAULT_FRONT_HALF_DEG = 15
 
 # robot actions
 FORWARD = 0
@@ -27,7 +34,9 @@ ACTION_NAMES = ("forward", "turn_left", "turn_right", "stop")
 
 # tabular Q-learning over the four robot actions
 class QLearningAgent:
-    def __init__(self, n_states, alpha, gamma, rng, n_actions=len(ACTIONS), metadata=None):
+    def __init__(
+        self, n_states, alpha, gamma, rng, n_actions=len(ACTIONS), metadata=None
+    ):
         self.q = np.zeros((n_states, n_actions))
         self.alpha = alpha
         self.gamma = gamma
@@ -64,41 +73,56 @@ class QLearningAgent:
         self.updates += 1
         return float(td_error)
 
-    # writes to a temp file first, then replaces the old table
+    # saves the table and a .meta.json file with its settings and a checksum
     def save(self, path):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         buffer = io.BytesIO()
         np.save(buffer, self.q)
         contents = buffer.getvalue()
-        metadata = dict(format_version=1, specification=self.metadata,
-                        sha256=hashlib.sha256(contents).hexdigest())
+        metadata = {}
+        metadata["format_version"] = CHECKPOINT_FORMAT_VERSION
+        metadata["specification"] = self.metadata
+        metadata["sha256"] = hashlib.sha256(contents).hexdigest()
         atomic_write(path, contents)
-        atomic_write(path.with_suffix(".meta.json"), json.dumps(metadata, indent=2).encode())
+        metadata_text = json.dumps(metadata, indent=2)
+        atomic_write(path.with_suffix(".meta.json"), metadata_text.encode())
 
+    # loads a table, refusing one that is damaged or was trained with other settings
+    # a table saved before checksums existed loads with a warning
     def load(self, path):
         path = Path(path)
         contents = path.read_bytes()
         metadata_path = path.with_suffix(".meta.json")
         if metadata_path.exists():
             metadata = json.loads(metadata_path.read_text())
-            if metadata.get("format_version") != 1:
+            if metadata.get("format_version") != CHECKPOINT_FORMAT_VERSION:
                 raise ValueError("Unsupported checkpoint metadata version")
-            if metadata["sha256"] != hashlib.sha256(contents).hexdigest():
-                raise ValueError("Checkpoint and metadata do not match. Restore a complete saved pair.")
-            if self.metadata is not None and metadata.get("specification") != self.metadata:
-                raise ValueError("Checkpoint configuration does not match the requested policy configuration")
+            checksum = hashlib.sha256(contents).hexdigest()
+            if metadata["sha256"] != checksum:
+                raise ValueError(
+                    "Checkpoint and metadata do not match. Restore a complete saved pair."
+                )
+            if self.metadata is not None:
+                if metadata.get("specification") != self.metadata:
+                    raise ValueError(
+                        "Checkpoint configuration does not match the requested policy configuration"
+                    )
         elif self.metadata is not None:
-            warnings.warn("Legacy Q-table has no configuration metadata. Verify its training configuration.",
-                          RuntimeWarning)
+            warnings.warn(
+                "Legacy Q-table has no configuration metadata. Verify its training configuration.",
+                RuntimeWarning,
+            )
         q = np.load(io.BytesIO(contents), allow_pickle=False)
         if q.shape != self.q.shape or not np.isfinite(q).all():
-            raise ValueError("Q-table must have the expected shape and finite numeric entries")
+            raise ValueError(
+                "Q-table must have the expected shape and finite numeric entries"
+            )
         self.q = q.astype(float, copy=False)
 
 
+# writes a file through a unique temporary file, so a crash never leaves half a file
 def atomic_write(path, contents):
-    """Use unique temporary files; a mismatched checkpoint pair is rejected on load."""
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
@@ -110,17 +134,28 @@ def atomic_write(path, contents):
             os.unlink(temporary)
 
 
+# describes what a Q-table expects as input and output, but not how long it trained
+# kind is "chase" or "explore"
 def checkpoint_spec(cfg, kind, explore_cfg=None):
-    """Describe policy inputs and actions independently of the training budget."""
-    specification = dict(state_encoding_version=1, kind=kind,
-        obstacle_bins_m=cfg["obstacle_bins_m"], actions=cfg["actions"],
-        action_duration_s=cfg["action_duration_s"])
+    specification = {}
+    specification["state_encoding_version"] = STATE_ENCODING_VERSION
+    specification["kind"] = kind
+    specification["obstacle_bins_m"] = cfg["obstacle_bins_m"]
+    specification["actions"] = cfg["actions"]
+    specification["action_duration_s"] = cfg["action_duration_s"]
     if kind == "explore":
-        specification.update(stall_bins_steps=explore_cfg.get("stall_bins_steps", [10, 30]),
-                             odometry_cell_m=explore_cfg.get("odometry_cell_m", 1.0))
+        specification["stall_bins_steps"] = explore_cfg.get(
+            "stall_bins_steps", DEFAULT_STALL_BINS
+        )
+        specification["odometry_cell_m"] = explore_cfg.get(
+            "odometry_cell_m", DEFAULT_ODOMETRY_CELL_M
+        )
     else:
-        specification.update(npc_distance_bins_m=cfg["npc_distance_bins_m"],
-            npc_front_half_deg=cfg.get("npc_front_half_deg", 15), detector=cfg["detector"])
+        specification["npc_distance_bins_m"] = cfg["npc_distance_bins_m"]
+        specification["npc_front_half_deg"] = cfg.get(
+            "npc_front_half_deg", DEFAULT_FRONT_HALF_DEG
+        )
+        specification["detector"] = cfg["detector"]
     return specification
 
 

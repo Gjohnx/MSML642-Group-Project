@@ -136,7 +136,9 @@ Run both reward ablations and the two baselines with multiple seeds:
 docker compose exec sim bash -c 'source /opt/ros/jazzy/setup.bash && cd /project && python3 -m rl.experiment --seeds 0 1 --episodes 20 --eval-episodes 6 --max-steps 120 --ablations'
 ```
 
-Add `--heldout` to also evaluate every policy on the held-out start set. Figures (`learning_curves.png`, `policy_comparison.png`) and tables (`summary.csv` with mean and spread across seeds, `comparison.csv` per run) are saved under experiments/suite/figures. Reward ablations have different reward definitions, so compare capture, detection and collision metrics as well as return.
+Add `--heldout` to also evaluate every policy on the held-out start set, and `--no-search-eval` to also evaluate every policy with the shared lost-target search turned off. Figures (`learning_curves.png`, `policy_comparison.png`) and tables (`summary.csv` with mean and spread across seeds, `comparison.csv` per run) are saved under experiments/suite/figures. They include how often the safety shield, the lost-target search and collision recovery stepped in.
+
+The suite can be restarted after a crash: a step whose output folder already holds a finished run with the same seed and step limit is skipped, and a partly finished step runs again from its start. A finished run with different settings stops the suite with an error instead of being mixed in. Add `--rerun` to run every step again. Reward ablations have different reward definitions, so compare capture, detection and collision metrics as well as return.
 
 ### Two-stage training
 

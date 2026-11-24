@@ -23,6 +23,7 @@ class EpisodeMetrics:
         self.episode_return = 0.0
         self.path_length_m = 0.0
         self.collisions = 0
+        # steps where a rule overrode the policy, and collision recoveries
         self.shielded_steps = 0
         self.search_steps = 0
         self.recovery_events = 0
@@ -71,14 +72,27 @@ class EpisodeMetrics:
             self.last_sim_s = sim_s
 
     # records the events of one step
+    # shielded, search_override and recovered say whether a rule overrode or interrupted
+    # the policy this step: the safety shield, the lost-target search, collision recovery
     def observe_step(
-        self, visible, reward, new_collision, captured, region=None, sim_s=None,
-        shielded=False, search_override=False, recovered=False
+        self,
+        visible,
+        reward,
+        new_collision,
+        captured,
+        region=None,
+        sim_s=None,
+        shielded=False,
+        search_override=False,
+        recovered=False,
     ):
         self.steps += 1
-        self.shielded_steps += int(shielded)
-        self.search_steps += int(search_override)
-        self.recovery_events += int(recovered)
+        if shielded:
+            self.shielded_steps += 1
+        if search_override:
+            self.search_steps += 1
+        if recovered:
+            self.recovery_events += 1
         self.episode_return += reward
         if new_collision:
             self.collisions += 1

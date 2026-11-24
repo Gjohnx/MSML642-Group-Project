@@ -168,8 +168,11 @@ class ExploreThenChase:
             obs, self.areas.steps_since_new, self.cfg, self.explore_cfg
         )
         row = encode_explore(state, self.cfg, self.explore_cfg)
+        # a rule-based explorer gets a chase state with the NPC hidden and never seen
         if not isinstance(self.explore_agent, QLearningAgent):
-            return self.explore_agent.act((0, NONE, NONE, NONE, *state[:3]))
+            front, left, right, stall = state
+            hidden_state = (0, NONE, NONE, NONE, front, left, right)
+            return self.explore_agent.act(hidden_state)
         return self.explore_agent.greedy(row)
 
     # same rule as the training runner: the shared lost-target search takes over

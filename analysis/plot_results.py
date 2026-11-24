@@ -38,7 +38,14 @@ POLICY_NAMES = {
     "random": "Random",
     "rule": "Rule-based",
 }
-HELDOUT_SUFFIX = "_heldout"
+# run name markers and the label each one adds on the figure
+STAGE_PREFIX = "tracking_"
+STAGE_LABEL = " (tracking stage)"
+MARKERS = [
+    ("_heldout", " (held-out starts)"),
+    ("_nosearch", " (no lost-target search)"),
+]
+PANELS_PER_ROW = 3
 
 # figure colors
 SURFACE_COLOR = "white"
@@ -67,6 +74,9 @@ METRICS = [
     ("mean_collisions", "Collisions per episode", "{:.2f}", None),
     ("rediscovery_rate", "Rediscovery rate", "{:.0%}", 1.0),
     ("mean_return", "Episode return", "{:.1f}", None),
+    ("mean_shielded_rate", "Safety shield (share of steps)", "{:.0%}", 1.0),
+    ("mean_search_override_rate", "Lost-target search (share of steps)", "{:.0%}", 1.0),
+    ("mean_recovery_events", "Collision recoveries per episode", "{:.2f}", None),
 ]
 
 
@@ -77,11 +87,15 @@ def policy_key(run_name):
     return name
 
 
-# removes the held-out marker, rule_heldout -> rule
+# removes the stage prefix and run markers, rule_heldout -> rule, tracking_full -> full
 def base_policy(key):
-    if key.endswith(HELDOUT_SUFFIX):
-        return key[: -len(HELDOUT_SUFFIX)]
-    return key
+    base = key
+    if base.startswith(STAGE_PREFIX):
+        base = base[len(STAGE_PREFIX) :]
+    for marker, label in MARKERS:
+        if base.endswith(marker):
+            base = base[: -len(marker)]
+    return base
 
 
 # returns the name shown on the figure for a policy key
@@ -90,8 +104,11 @@ def display_name(key):
     name = POLICY_NAMES.get(base)
     if name is None:
         name = base.replace("_", " ")
-    if key.endswith(HELDOUT_SUFFIX):
-        name = name + " (held-out starts)"
+    if key.startswith(STAGE_PREFIX):
+        name = name + STAGE_LABEL
+    for marker, label in MARKERS:
+        if key.endswith(marker):
+            name = name + label
     return name
 
 
@@ -120,6 +137,7 @@ def style_axes(ax):
     ax.set_axisbelow(True)
 
 
+# averages each run of window values, so the curve is smoother
 def moving_average(values, window):
     kernel = np.ones(window) / window
     return np.convolve(values, kernel, mode="valid")
@@ -190,10 +208,15 @@ def plot_learning_curves(training, out, extras):
             smoothed = np.array(smoothed)
             x = np.arange(window, length + 1)
             color = color_for(key, extras)
+            # the tracking stage shares its policy's color, so it is drawn dashed
+            line_style = "solid"
+            if key.startswith(STAGE_PREFIX):
+                line_style = "dashed"
             ax.plot(
                 x,
                 smoothed.mean(axis=0),
                 color=color,
+                linestyle=line_style,
                 linewidth=LINE_WIDTH,
                 solid_capstyle="round",
                 solid_joinstyle="round",
@@ -224,8 +247,12 @@ def plot_learning_curves(training, out, extras):
         )
     note = "Moving average per run; line = mean across seeds, band = range across seeds"
     fig.supxlabel(note, fontsize=7, color=NOTE_COLOR)
-    fig.savefig(out / "learning_curves.png", dpi=FIGURE_DPI, facecolor=SURFACE_COLOR,
-                bbox_inches="tight")
+    fig.savefig(
+        out / "learning_curves.png",
+        dpi=FIGURE_DPI,
+        facecolor=SURFACE_COLOR,
+        bbox_inches="tight",
+    )
     plt.close(fig)
 
 
@@ -266,10 +293,11 @@ def plot_policy_comparison(table, out, extras):
     names = []
     for key in keys:
         names.append(display_name(key))
-    height = 1.6 + 0.42 * len(keys) * 2
+    rows = (len(METRICS) + PANELS_PER_ROW - 1) // PANELS_PER_ROW
+    height = 1.6 + 0.42 * len(keys) * rows
     fig, axes = plt.subplots(
-        2,
-        3,
+        rows,
+        PANELS_PER_ROW,
         figsize=(12, height),
         layout="constrained",
         facecolor=SURFACE_COLOR,
@@ -330,6 +358,10 @@ def plot_policy_comparison(table, out, extras):
         ax.set_yticks(positions, names, fontsize=8)
         if limit is not None:
             ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+
+    # hide grid cells left over when the metrics do not fill the last row
+    for index in range(len(METRICS), len(panels)):
+        panels[index].set_visible(False)
 
     fig.suptitle(
         "Evaluation by policy", fontsize=11, color=TEXT_COLOR, x=0.01, ha="left"

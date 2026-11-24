@@ -74,7 +74,10 @@ def run_explore_episode(
 
         # bumping into the NPC is not a goal while exploring, only crashes and time end it
         steps += 1
-        if info["termination"] == "collisions" or info["collisions"] >= cfg["max_collisions"]:
+        if (
+            info["termination"] == "collisions"
+            or info["collisions"] >= cfg["max_collisions"]
+        ):
             termination = "collisions"
         elif info["termination"] == "step_limit" or steps >= explore_cfg["max_steps"]:
             termination = "step_limit"
@@ -168,8 +171,10 @@ def run(args):
 
     rng = np.random.default_rng(args.seed)
     count = num_explore_states(cfg, explore_cfg)
-    agent = QLearningAgent(count, explore_cfg["alpha"], explore_cfg["gamma"], rng,
-                           metadata=checkpoint_spec(cfg, "explore", explore_cfg))
+    explore_spec = checkpoint_spec(cfg, "explore", explore_cfg)
+    agent = QLearningAgent(
+        count, explore_cfg["alpha"], explore_cfg["gamma"], rng, metadata=explore_spec
+    )
     table = args.resume
     if not training:
         table = args.evaluate
@@ -274,8 +279,10 @@ def run(args):
     return output
 
 
+# only one controller may drive the simulation at a time
 def main():
     from rl.ros.control_lock import exclusive_control
+
     args = parser().parse_args()
     with exclusive_control("exploration"):
         run(args)
