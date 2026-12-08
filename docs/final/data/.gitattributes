@@ -1,0 +1,2 @@
+# Preserve supplied evidence bytes so the manifest hashes survive Git checkout.
+* -text

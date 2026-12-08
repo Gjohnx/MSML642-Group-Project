@@ -1,0 +1,7 @@
+episode,seed,spawn,route,policy,steps,episode_return,path_length_m,collisions,shielded_steps,search_steps,recovery_events,captured,capture_step,first_detection_step,losses,rediscoveries,regions_visited,termination,first_sim_s,last_sim_s,first_detection_sim_s,capture_sim_s,sim_elapsed_s
+0,0,"[0.0, 0.0, 0.0]",workshop_visit,qlearning,120,-1.2000000000000013,8.896867754831185,0,0,0,0,False,,,0,0,6,step_limit,3586.286,3623.414,,,37.128000000000156
+1,0,"[-3.0, -1.5, 0.0]",workshop_visit,qlearning,120,-14.22556577915888,5.564551203025212,0,0,27,0,False,,67,16,15,4,step_limit,3624.706,3661.834,3645.412,,37.1279999999997
+2,0,"[1.0, 1.5, 3.14159]",workshop_visit,qlearning,18,36.348619608809756,0.7598634124045851,0,0,0,0,True,18,0,0,0,1,capture,3663.092,3668.634,3663.092,3668.634,5.541999999999916
+3,0,"[0.0, 0.0, 0.0]",corridor_loop,qlearning,102,31.242702689487142,4.648439500152946,0,0,5,0,True,102,51,5,5,3,capture,3669.994,3701.512,3685.736,3701.512,31.51800000000003
+4,0,"[-3.0, -1.5, 0.0]",corridor_loop,qlearning,120,4.453826654190703,5.527689152632441,0,10,0,0,False,,97,0,0,4,step_limit,3702.804,3740.0,3732.894,,37.19599999999991
+5,0,"[1.0, 1.5, 3.14159]",corridor_loop,qlearning,120,-9.756705826046833,5.444496186414799,1,7,8,1,False,,60,7,7,3,step_limit,3741.19,3779.814,3759.822,,38.623999999999796
