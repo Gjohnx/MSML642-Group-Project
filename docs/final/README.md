@@ -5,7 +5,7 @@ Public repository: https://github.com/Gjohnx/MSML642-Group-Project
 Implementation revision used for this review:
 `ccf7e8e675d577dbd6c7f590db934c7033e72f69`.
 
-Final artifact tag: `msml642-final-submission-v2`. This revised submission
+Final artifact tag: `msml642-final-submission`. This revised submission
 supersedes v1 without moving that earlier tag. Clone this tag explicitly while
 the report PR remains open, rather than assuming the files are on `main`.
 
@@ -32,7 +32,7 @@ Install Git and Docker with Compose. On Windows, use Docker Desktop with Linux
 containers. From a terminal:
 
 ```sh
-git clone --branch msml642-final-submission-v2 https://github.com/Gjohnx/MSML642-Group-Project.git
+git clone --branch msml642-final-submission https://github.com/Gjohnx/MSML642-Group-Project.git
 cd MSML642-Group-Project
 docker compose --profile demo up -d --build
 ```
@@ -234,10 +234,10 @@ show the publication workflow, rather than commands required to run the project.
 git status --short
 git add README.md analysis docs/final
 git commit -m "Add final report and reproducibility materials"
-git tag -a msml642-final-submission-v2 -m "MSML642 revised final submission"
+git tag -a msml642-final-submission -m "MSML642 revised final submission"
 git rev-parse HEAD
 git push origin HEAD
-git push origin msml642-final-submission-v2
+git push origin msml642-final-submission
 ```
 
 Do not move or overwrite the submitted tag. Keep the repository public

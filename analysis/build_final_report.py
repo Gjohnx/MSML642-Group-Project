@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs' / 'final'
 FIG = OUT / 'figures'
 COMMIT = 'ccf7e8e675d577dbd6c7f590db934c7033e72f69'
-SUBMISSION_TAG = 'msml642-final-submission-v2'
+SUBMISSION_TAG = 'msml642-final-submission'
 
 doc = Document()
 section = doc.sections[0]
@@ -148,7 +148,7 @@ para('We built an interactive robot search-and-tracking task in a 16 by 12 m ind
 para('Mobile robotics, Q-learning, Gazebo, ROS 2, target tracking, interactive simulation.', 'Index Terms—')
 
 
-SUBMISSION_TAG = 'msml642-final-submission-v2'
+SUBMISSION_TAG = 'msml642-final-submission'
 details = json.loads((OUT/'report_details.json').read_text())['policies']
 inspection = json.loads((OUT/'q_table_inspection.json').read_text())['runs']
 keys = ['full','no_exploration','no_rediscovery','random','rule']
@@ -264,7 +264,7 @@ para('After a previously seen target disappears, LostTargetSearch can replace th
 para('Capture is an unobstructed robot-to-NPC distance of at most 0.5 m in the static collision map. It does not require that the NPC be inside the front detector at that moment. An episode ends on capture, three separate collisions or the step limit. Separate collision events require contact to clear before another collision is counted. We log policy requests and support interventions so outcomes can be interpreted as those of the complete controller stack.')
 sub('F. Control loop and interaction')
 figure('architecture.png','Fig. 2. Control loop. Search can replace a requested policy action, and safety/recovery can change the physical command. The next sensor observation closes the loop.')
-para('The demo starts with exploration. Pressing Chase switches to pursuit, Stop halts both robots, and Reset starts another episode in exploration mode. Exploration uses local obstacles and odometry-based coverage memory and ignores the NPC as a pursuit objective until Chase. The default demo selects rule-based exploration and tracking. A controller lock prevents a training process and demo process from simultaneously commanding the robot. The GUI reports mode, active policies, visibility, collisions, action count and simulation time.')
+para('The demo starts with exploration. Pressing Chase switches to pursuit, Stop halts both robots, and Reset starts another episode in exploration mode. Exploration uses local obstacles and odometry-based coverage memory and ignores the NPC as a pursuit objective until Chase. Training and formal evaluation instead start the search-and-pursuit policy automatically after each reset; they do not wait for a Chase button. Target detection and search are still needed when the NPC is hidden. The default demo selects rule-based exploration and tracking. A controller lock prevents training and demo processes from commanding the robot simultaneously. The GUI reports mode, policies, visibility, collisions, action count and simulation time.')
 
 heading('IV. CONTRIBUTIONS, REUSE AND DESIGN CHANGES')
 sub('A. Repositories and reused components')
@@ -335,7 +335,7 @@ for key,name in zip(keys,names):
 table(['Policy','Shield %','Search %','Recoveries'],rows,[.95,.85,.85,.85], 'TABLE XI. SUPPORT INTERVENTIONS AND TOTAL RECOVERIES')
 para('Recovery totals in Table XI are 0, 0, 1, 0 and 0; dividing by 12 gives the corresponding mean recoveries per episode. The no-rediscovery result is 0.083 ± 0.083 across seeds. The remaining policies have zero in both seeds. This accounts for the recovery metric without treating an intervention as an extra policy action.')
 wide_figure('capture_comparison_large.png','Fig. 4. Enlarged main evaluation comparison, spanning both columns. Capture counts use all 12 episodes per policy; time bars use successful episodes only. Exact values and seed spreads are in Table VIII.')
-para('Full rewards captured 6/12, compared with 4/12 without the exploration bonus, 5/12 without rediscovery, 3/12 for random and 4/12 for rule based. The rule-based tracker was faster on successes, 10.32 s versus 16.85 s for full rewards. The comparison therefore separates capture frequency from successful-run speed. Differences of one or two captures and only two seeds do not establish a reliable reward-term advantage.')
+para('Full rewards captured 6/12, compared with 4/12 without the exploration bonus, 5/12 without rediscovery, 3/12 for random and 4/12 for rule based. The rule-based tracker was faster on successes, 10.32 s versus 16.85 s for full rewards. Exploration and rediscovery bonuses may encourage search or reacquisition rather than the shortest route to capture. The full-reward mean also includes a different set of successful episodes, including three corridor captures versus none for rule based. These are plausible explanations for the longer conditional capture time, not evidence that the bonuses caused it. Full rewards was not slower than every variant: no rediscovery averaged 17.94 s. With two seeds, capture frequency and successful-run speed remain separate preliminary results.')
 para('All strategies except no rediscovery recorded zero collisions; that variant had one collision and one recovery across 12 episodes. The common support stack contributes to these low counts. Random and rule-based returns are 6.88 ± 2.26 and 10.96 ± 0.04, respectively. Returns under the two ablated reward definitions should not be read as directly comparable to the full score.')
 sub('E. Observed failure cases and capture interpretation')
 table(['Policy','Workshop','Corridor'],[[name,f"{details[key]['totals']['by_route']['workshop_visit']['captures']}/6",f"{details[key]['totals']['by_route']['corridor_loop']['captures']}/6"] for key,name in zip(keys,names)],[1.5,1.,1.], 'TABLE XII. CAPTURES BY NPC ROUTE ACROSS BOTH SEEDS')

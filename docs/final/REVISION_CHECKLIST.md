@@ -16,7 +16,9 @@
 | Missing personal contributions | Section IV-C states the confirmed Jianjiong/Linfeng responsibilities and shared validation/report work. |
 | Figures too small | Main comparison and demonstration are now full-width Figures 4 and 5, with readable labels. Numeric tables provide exact values. |
 | Incomplete failure analysis | Section V-E names original run/episode examples and separates incidental proximity captures from detected-target pursuit. |
-| Main branch lacks submission files | Clone instructions explicitly select msml642-final-submission-v2 while PR #1 is open. The v1 tag is retained. |
+| Main branch lacks submission files | Clone instructions explicitly select msml642-final-submission while PR #1 is open. The v1 tag is retained. |
 
 The revised report preserves the recorded experiment results. The additional
 inspection is offline analysis of the existing archive, not a new training run.
+
+Additional clarification: Section III-F distinguishes automatic training/evaluation startup from the demo Chase button. Section V-D discusses possible reasons for conditional capture-time differences without claiming a demonstrated causal reward effect.

@@ -34,7 +34,7 @@
   },
   "archive_sha256": "bf9a25d6c357da7109104b8b804182ad6daa7fa53f615c3285e6547351da19c2",
   "validation_report": "docs/final/archive_validation.json",
-  "submission_tag": "msml642-final-submission-v2",
+  "submission_tag": "msml642-final-submission",
   "q_table_inspection": "docs/final/q_table_inspection.json",
   "full_metric_tables": "docs/final/report_details.json",
   "reference_verification": "docs/final/REFERENCE_CHECK.md",
