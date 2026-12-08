@@ -1,0 +1,15 @@
+# Portable reproduction of the selected recording's scenario parameters.
+# The original camera-specific override is retained separately as evidence.
+services:
+  viewer:
+    environment:
+      GAZEBO_DEMO_VIEW: "1"
+  demo:
+    command:
+      - bash
+      - -c
+      - >-
+        source /opt/ros/jazzy/setup.bash && python3 -m rl.demo --interactive
+        --explore-table rule --chase-table rule --spawn -6.6 1.6 0
+        --route workshop_visit --max-steps 800
+        --output experiments/demo_reproduction

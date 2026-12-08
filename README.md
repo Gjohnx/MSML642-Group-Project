@@ -7,6 +7,8 @@ IEEE-style report, supplied Phase 2 CSVs, recorded demo and exact commands.
 The guide distinguishes the reported two-seed comparison from the older
 integration results below. The 16 original Phase 2 run directories and all six
 Q-table pairs are included, with an integrity validator and full plot commands.
+The complete revised submission is tagged `msml642-final-submission-v2`.
+Select that tag explicitly while the report pull request remains unmerged.
 
 Regenerate the final aggregate figure and table with:
 

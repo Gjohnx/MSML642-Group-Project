@@ -38,6 +38,21 @@
    and apt package resolutions.
 2. Run the documented live checks in Docker/Gazebo. Docker was unavailable
    during this review, so this preparation is not a fresh end-to-end run.
-The report identifies the final artifact tag `msml642-final-submission-v1`.
+The revised report identifies the final artifact tag `msml642-final-submission-v2`.
 This tag is separate from the implementation revision above; it includes the
 original evidence, validation tools and the report.
+
+## Revised report checks
+
+- Completed the requested NPC, baseline, threshold/grid, design-change,
+  contribution and per-person responsibility sections.
+- Added every policy's collision, rediscovery, return and intervention values,
+  with the exact seed-summary averaging and undefined-value treatment.
+- Inspected actual Q values and decision-state coverage. Offline replay of
+  all 11,996 original updates exactly reproduces all six trained tables.
+- Preserved the original 122-step demonstration result and archived its separate
+  800-step launch setting and trace. It remains outside the formal suite totals.
+- Verified the eight references and their relevant claim scope against original
+  papers, publisher pages, publisher-deposited DOI metadata and the code record.
+  See REFERENCE_CHECK.md for source links and qualification of blocked URLs.
+- Enlarged the comparison and demo figures to span both report columns.
