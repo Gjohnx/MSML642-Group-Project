@@ -1,0 +1,40 @@
+{
+  "format_version": 1,
+  "specification": {
+    "state_encoding_version": 1,
+    "kind": "chase",
+    "obstacle_bins_m": [
+      0.4,
+      1.0
+    ],
+    "actions": {
+      "forward": {
+        "linear": 0.35,
+        "angular": 0.0
+      },
+      "turn_left": {
+        "linear": 0.0,
+        "angular": 0.6
+      },
+      "turn_right": {
+        "linear": 0.0,
+        "angular": -0.6
+      },
+      "stop": {
+        "linear": 0.0,
+        "angular": 0.0
+      }
+    },
+    "action_duration_s": 0.25,
+    "npc_distance_bins_m": [
+      1.0,
+      2.5
+    ],
+    "npc_front_half_deg": 15,
+    "detector": {
+      "range_m": 4.0,
+      "fov_deg": 90
+    }
+  },
+  "sha256": "f438127d967fbbe9b863ab375f3f088ee98f3de6ab4ac1a4e52540f0c909cde7"
+}

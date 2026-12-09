@@ -1,0 +1,14 @@
+{
+ "termination": "capture",
+ "steps": 122,
+ "switch_step": 9,
+ "chase_steps": 113,
+ "npc_seen_while_exploring": false,
+ "explore_cells": 16,
+ "shielded_steps": 0,
+ "recovery_events": 0,
+ "search_steps": 3,
+ "shielded_rate": 0.0,
+ "search_override_rate": 0.02459016393442623,
+ "elapsed_wall_s": 121.629
+}

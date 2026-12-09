@@ -1,0 +1,10 @@
+{
+  "evidence": "Selected rule-based demonstration, separate from the 16-run RL suite.",
+  "files": {
+    "compose.record.yaml": "611967a319a811274b5a6c244a0bd0f065b59e8d3dcabc3290233b44ceb274b3",
+    "record_controls.py": "20d7571be50e52ddb80554da16d5c1f32b2330e5601bbe77a087baae5dfefa47",
+    "control_events.json": "cedd3ea38d67b062f11fe793e52b6f33ed513246ba073af910531bd61a064bbd",
+    "interaction/summary_002.json": "367d8552ded12071928bbb9cbd9b61116c4542779fb8d237381ae02c62343925",
+    "interaction/trace_002.jsonl": "bd4a587604a5533fb87a18162a41e990b1c8ae8efe21887fb783c3d58c15db9f"
+  }
+}

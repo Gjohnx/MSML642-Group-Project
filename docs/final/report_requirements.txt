@@ -1,0 +1,2 @@
+-r analysis_requirements.txt
+python-docx==1.2.0

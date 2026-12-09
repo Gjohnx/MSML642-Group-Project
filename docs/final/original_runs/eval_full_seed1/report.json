@@ -1,0 +1,328 @@
+{
+ "schema": "msml642-chase-evaluation-v1",
+ "policy": "experiments/suite/train_full_seed1/q_table.npy",
+ "command": "/project/rl/evaluate.py --max-steps 120 --seed 1 --episodes 6 --policy experiments/suite/train_full_seed1/q_table.npy --output experiments/suite/eval_full_seed1",
+ "elapsed_wall_s": 221.687,
+ "elapsed_sim_s": 152.966,
+ "config": {
+  "environment": {
+   "seed": 1,
+   "episodes": 6,
+   "max_steps": 120,
+   "action_duration_s": 0.25,
+   "actions": {
+    "forward": {
+     "linear": 0.35,
+     "angular": 0.0
+    },
+    "turn_left": {
+     "linear": 0.0,
+     "angular": 0.6
+    },
+    "turn_right": {
+     "linear": 0.0,
+     "angular": -0.6
+    },
+    "stop": {
+     "linear": 0.0,
+     "angular": 0.0
+    }
+   },
+   "alpha": 0.1,
+   "gamma": 0.95,
+   "epsilon": {
+    "start": 1.0,
+    "end": 0.05,
+    "decay_episodes": 1500
+   },
+   "capture_distance_m": 0.5,
+   "max_collisions": 3,
+   "detector": {
+    "range_m": 4.0,
+    "fov_deg": 90
+   },
+   "obstacle_bins_m": [
+    0.4,
+    1.0
+   ],
+   "npc_distance_bins_m": [
+    1.0,
+    2.5
+   ],
+   "npc_front_half_deg": 15,
+   "safety": {
+    "robot_width_m": 0.33,
+    "clearance_margin": 0.12
+   },
+   "recovery": {
+    "backup_speed": 0.1,
+    "max_backup_m": 0.2,
+    "turn_deg": 35,
+    "rear_offset_m": 0.28
+   },
+   "lost_search": {
+    "scan_steps": 20,
+    "explore_front_m": 1.0
+   },
+   "exploration_cell_m": 2.0,
+   "spawns": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -3.0,
+     -1.5,
+     0.0
+    ],
+    [
+     1.0,
+     1.5,
+     3.14159
+    ]
+   ],
+   "routes": [
+    "workshop_visit",
+    "corridor_loop"
+   ],
+   "spawn_sets": {
+    "tracking": {
+     "routes": [
+      "workshop_visit"
+     ],
+     "spawns": [
+      [
+       -3.0,
+       1.6,
+       0.0
+      ],
+      [
+       -2.5,
+       0.8,
+       0.49
+      ],
+      [
+       -2.0,
+       0.3,
+       0.75
+      ],
+      [
+       -3.6,
+       1.8,
+       -0.08
+      ]
+     ]
+    },
+    "heldout": {
+     "spawns": [
+      [
+       -5.5,
+       -1.2,
+       0.0
+      ],
+      [
+       5.5,
+       0.5,
+       3.14159
+      ],
+      [
+       -1.0,
+       -4.0,
+       1.5708
+      ]
+     ]
+    }
+   },
+   "lost_search_enabled": true
+  },
+  "rewards": {
+   "new_region": 0.2,
+   "new_region_enabled": true,
+   "first_detection": 5.0,
+   "rediscovery": 2.0,
+   "rediscovery_enabled": true,
+   "approach_clip": 1.0,
+   "lose_target": -1.0,
+   "lost_per_step": -0.05,
+   "collision": -5.0,
+   "capture": 30.0,
+   "time_step": -0.02,
+   "rediscovery_min_lost_steps": 5,
+   "max_rediscovery_rewards": 3
+  }
+ },
+ "summary": {
+  "episodes": 6,
+  "capture_rate": 0.5,
+  "mean_steps_to_first_detection": 17.8,
+  "mean_sim_s_to_first_detection": 5.501200000000063,
+  "mean_steps_to_capture": 44.666666666666664,
+  "mean_sim_s_to_capture": 13.804000000000087,
+  "mean_collisions": 0.0,
+  "rediscovery_rate": 0.9090909090909091,
+  "mean_return": 14.117625711453508,
+  "detection_rate": 0.8333333333333334,
+  "mean_shielded_rate": 0.0,
+  "mean_search_override_rate": 0.1892697594501718,
+  "mean_recovery_events": 0.0
+ },
+ "episodes": [
+  {
+   "episode": 0,
+   "seed": 1,
+   "spawn": "[0.0, 0.0, 0.0]",
+   "route": "workshop_visit",
+   "policy": "qlearning",
+   "steps": 25,
+   "episode_return": 35.01684646728941,
+   "path_length_m": 1.2923298267187526,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 1,
+   "recovery_events": 0,
+   "captured": true,
+   "capture_step": 25,
+   "first_detection_step": 9,
+   "losses": 1,
+   "rediscoveries": 1,
+   "regions_visited": 2,
+   "termination": "capture",
+   "first_sim_s": 4814.196,
+   "last_sim_s": 4821.914,
+   "first_detection_sim_s": 4816.95,
+   "capture_sim_s": 4821.914,
+   "sim_elapsed_s": 7.717999999999847
+  },
+  {
+   "episode": 1,
+   "seed": 1,
+   "spawn": "[-3.0, -1.5, 0.0]",
+   "route": "workshop_visit",
+   "policy": "qlearning",
+   "steps": 120,
+   "episode_return": -3.7890307875183775,
+   "path_length_m": 1.076425558310416,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 106,
+   "recovery_events": 0,
+   "captured": false,
+   "capture_step": null,
+   "first_detection_step": 2,
+   "losses": 1,
+   "rediscoveries": 0,
+   "regions_visited": 1,
+   "termination": "step_limit",
+   "first_sim_s": 4823.206,
+   "last_sim_s": 4860.334,
+   "first_detection_sim_s": 4823.818,
+   "capture_sim_s": null,
+   "sim_elapsed_s": 37.1279999999997
+  },
+  {
+   "episode": 2,
+   "seed": 1,
+   "spawn": "[1.0, 1.5, 3.14159]",
+   "route": "workshop_visit",
+   "policy": "qlearning",
+   "steps": 12,
+   "episode_return": 36.479251712446235,
+   "path_length_m": 0.9807778483114252,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 0,
+   "recovery_events": 0,
+   "captured": true,
+   "capture_step": 12,
+   "first_detection_step": 0,
+   "losses": 0,
+   "rediscoveries": 0,
+   "regions_visited": 1,
+   "termination": "capture",
+   "first_sim_s": 4861.592,
+   "last_sim_s": 4865.332,
+   "first_detection_sim_s": 4861.592,
+   "capture_sim_s": 4865.332,
+   "sim_elapsed_s": 3.740000000000691
+  },
+  {
+   "episode": 3,
+   "seed": 1,
+   "spawn": "[0.0, 0.0, 0.0]",
+   "route": "corridor_loop",
+   "policy": "qlearning",
+   "steps": 97,
+   "episode_return": 33.88942169100926,
+   "path_length_m": 2.845079302186988,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 2,
+   "recovery_events": 0,
+   "captured": true,
+   "capture_step": 97,
+   "first_detection_step": 64,
+   "losses": 3,
+   "rediscoveries": 2,
+   "regions_visited": 4,
+   "termination": "capture",
+   "first_sim_s": 4866.59,
+   "last_sim_s": 4896.544,
+   "first_detection_sim_s": 4886.344,
+   "capture_sim_s": 4896.544,
+   "sim_elapsed_s": 29.953999999999724
+  },
+  {
+   "episode": 4,
+   "seed": 1,
+   "spawn": "[-3.0, -1.5, 0.0]",
+   "route": "corridor_loop",
+   "policy": "qlearning",
+   "steps": 120,
+   "episode_return": -15.090734814505483,
+   "path_length_m": 3.426284882742612,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 23,
+   "recovery_events": 0,
+   "captured": false,
+   "capture_step": null,
+   "first_detection_step": 14,
+   "losses": 17,
+   "rediscoveries": 17,
+   "regions_visited": 2,
+   "termination": "step_limit",
+   "first_sim_s": 4897.802,
+   "last_sim_s": 4935.1,
+   "first_detection_sim_s": 4902.188,
+   "capture_sim_s": null,
+   "sim_elapsed_s": 37.298000000000684
+  },
+  {
+   "episode": 5,
+   "seed": 1,
+   "spawn": "[1.0, 1.5, 3.14159]",
+   "route": "corridor_loop",
+   "policy": "qlearning",
+   "steps": 120,
+   "episode_return": -1.8000000000000012,
+   "path_length_m": 4.702990817649659,
+   "collisions": 0,
+   "shielded_steps": 0,
+   "search_steps": 0,
+   "recovery_events": 0,
+   "captured": false,
+   "capture_step": null,
+   "first_detection_step": null,
+   "losses": 0,
+   "rediscoveries": 0,
+   "regions_visited": 3,
+   "termination": "step_limit",
+   "first_sim_s": 4936.29,
+   "last_sim_s": 4973.418,
+   "first_detection_sim_s": null,
+   "capture_sim_s": null,
+   "sim_elapsed_s": 37.1279999999997
+  }
+ ]
+}

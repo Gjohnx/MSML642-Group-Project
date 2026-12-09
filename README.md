@@ -1,5 +1,21 @@
 # MSML642 Robot Search and Tracking
 
+## Final report and reproducibility
+
+See [the final report and reproduction guide](docs/final/README.md) for the
+IEEE-style report, supplied Phase 2 CSVs, recorded demo and exact commands.
+The guide distinguishes the reported two-seed comparison from the older
+integration results below. The 16 original Phase 2 run directories and all six
+Q-table pairs are included, with an integrity validator and full plot commands.
+The complete revised submission is tagged `msml642-final-2026-12-09`.
+Select that tag explicitly while the report pull request remains unmerged.
+
+Regenerate the final aggregate figure and table with:
+
+```sh
+docker compose exec sim bash -c 'cd /project && python3 -m analysis.final_report'
+```
+
 ## Phase 1 submission
 
 The [two-page progress report](docs/phase1/MSML642_Phase1_Report.pdf) and

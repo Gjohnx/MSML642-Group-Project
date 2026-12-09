@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "counts": {
+    "runs": 16,
+    "training_episodes": 120,
+    "evaluation_episodes": 60,
+    "checkpoint_pairs": 6,
+    "trace_rows": 17833,
+    "evaluation_collisions": 1,
+    "evaluation_captures": {
+      "full": 6,
+      "no_exploration": 4,
+      "no_rediscovery": 5,
+      "random": 3,
+      "rule": 4
+    }
+  },
+  "checks": [
+    "archive file hashes",
+    "saved configs and reward ablations",
+    "checkpoint checksums, finite values and current encoding compatibility",
+    "episode CSVs against original reports",
+    "all report summaries recomputed",
+    "all per-run CSV metrics",
+    "trace lengths, returns, outcomes and intervention counts",
+    "trace first detections and timing endpoints",
+    "original aggregate CSV byte equality"
+  ],
+  "limitations": [
+    "No fresh Gazebo rollout performed by this validator.",
+    "Historical container image digest and resolved package versions were not included in suite.zip.",
+    "Run reports do not record a source commit; compatibility is checked against the inspected implementation."
+  ]
+}

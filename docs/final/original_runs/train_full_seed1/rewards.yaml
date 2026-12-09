@@ -1,0 +1,13 @@
+approach_clip: 1.0
+capture: 30.0
+collision: -5.0
+first_detection: 5.0
+lose_target: -1.0
+lost_per_step: -0.05
+max_rediscovery_rewards: 3
+new_region: 0.2
+new_region_enabled: true
+rediscovery: 2.0
+rediscovery_enabled: true
+rediscovery_min_lost_steps: 5
+time_step: -0.02

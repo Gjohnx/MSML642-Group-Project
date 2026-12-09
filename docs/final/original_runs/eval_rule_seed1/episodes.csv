@@ -1,0 +1,7 @@
+episode,seed,spawn,route,policy,steps,episode_return,path_length_m,collisions,shielded_steps,search_steps,recovery_events,captured,capture_step,first_detection_step,losses,rediscoveries,regions_visited,termination,first_sim_s,last_sim_s,first_detection_sim_s,capture_sim_s,sim_elapsed_s
+0,1,"[0.0, 0.0, 0.0]",workshop_visit,RuleBasedTracker,55,34.966101712434515,2.9017309935933424,0,12,0,0,True,55,46,0,0,2,capture,6798.198,6815.232,6812.444,6815.232,17.03399999999965
+1,1,"[-3.0, -1.5, 0.0]",workshop_visit,RuleBasedTracker,120,-1.2000000000000008,10.440213742923337,0,0,0,0,False,,,0,0,6,step_limit,6816.49,6853.788,,,37.297999999999774
+2,1,"[1.0, 1.5, 3.14159]",workshop_visit,RuleBasedTracker,12,36.76172725530194,1.0628228318736368,0,0,0,0,True,12,0,0,0,2,capture,6855.012,6858.718,6855.012,6858.718,3.706000000000131
+3,1,"[0.0, 0.0, 0.0]",corridor_loop,RuleBasedTracker,120,-2.0000000000000013,2.354499533427171,0,85,0,0,False,,,0,0,2,step_limit,6860.01,6897.24,,,37.22999999999956
+4,1,"[-3.0, -1.5, 0.0]",corridor_loop,RuleBasedTracker,120,-1.2000000000000008,10.482827920505198,0,0,0,0,False,,,0,0,6,step_limit,6898.498,6935.694,,,37.19600000000082
+5,1,"[1.0, 1.5, 3.14159]",corridor_loop,RuleBasedTracker,120,-1.8000000000000012,4.7392583278948095,0,67,0,0,False,,,0,0,3,step_limit,6936.884,6974.012,,,37.1279999999997

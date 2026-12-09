@@ -1,0 +1,42 @@
+{
+  "repository": "https://github.com/Gjohnx/MSML642-Group-Project",
+  "implementation_commit": "ccf7e8e675d577dbd6c7f590db934c7033e72f69",
+  "evidence": "Original suite.zip supplied by the team; all 16 run directories, six checkpoint pairs and aggregate tables have been independently checked. Original bytes are preserved.",
+  "protocol_source": "Original per-run report.json/config.yaml/rewards.yaml and commands; no resume or tracking pretraining in any of the six training runs.",
+  "protocol": {
+    "seeds": [
+      0,
+      1
+    ],
+    "training_episodes_per_variant_and_seed": 20,
+    "evaluation_episodes_per_policy_and_seed": 6,
+    "max_steps": 120,
+    "action_duration_s": 0.25,
+    "tracking_pretraining": false,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_episodes": 15,
+    "spawn_set": "default",
+    "npc_routes": [
+      "workshop_visit",
+      "corridor_loop"
+    ]
+  },
+  "missing_original_artifacts": [
+    "Historical container image digest, resolved package versions and recorded source commit were not included in the supplied archive."
+  ],
+  "publication_status": "Final archival package identified by submission_tag; the implementation revision is recorded separately.",
+  "files": {
+    "comparison.csv": "d3e00e532a493bf6c3c9d6ab808d502041d4b87bf3f9fca2b3f204bf9bced12b",
+    "MSML642_Phase2_Demo_45s.mp4": "15489296af3b1ed932500cb7231db3de918ef8f24eb8f07f5065f21c37a932e8",
+    "summary.csv": "7b1273503f18ac052de54f304c4669d6dbd6a18113d68571f083fa1f7ddf874e",
+    "turning_verification.json": "167f8b930629bd598ed2e9508336e015cd51bb68775fea2558d3cdb5e2b8efbd"
+  },
+  "archive_sha256": "bf9a25d6c357da7109104b8b804182ad6daa7fa53f615c3285e6547351da19c2",
+  "validation_report": "docs/final/archive_validation.json",
+  "submission_tag": "msml642-final-2026-12-09",
+  "q_table_inspection": "docs/final/q_table_inspection.json",
+  "full_metric_tables": "docs/final/report_details.json",
+  "reference_verification": "docs/final/REFERENCE_CHECK.md",
+  "demo_evidence": "docs/final/demo_evidence"
+}

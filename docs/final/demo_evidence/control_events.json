@@ -1,0 +1,114 @@
+[
+  {
+    "wall_s": 2.023,
+    "command": "reset",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 185,
+      "collisions": 0,
+      "visible": false,
+      "sim_elapsed_s": 57.323999999999955,
+      "mode": "explore",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 0
+    }
+  },
+  {
+    "wall_s": 8.026,
+    "command": "stop",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 12,
+      "collisions": 0,
+      "visible": false,
+      "sim_elapsed_s": 3.7060000000000173,
+      "mode": "explore",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 0
+    }
+  },
+  {
+    "wall_s": 11.074,
+    "command": "reset",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 13,
+      "collisions": 0,
+      "visible": false,
+      "sim_elapsed_s": 4.012000000000057,
+      "mode": "stop",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 0
+    }
+  },
+  {
+    "wall_s": 15.624,
+    "command": "chase",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 8,
+      "collisions": 0,
+      "visible": false,
+      "sim_elapsed_s": 2.481999999999971,
+      "mode": "explore",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 0
+    }
+  },
+  {
+    "wall_s": 56.307,
+    "event": "chase_finished",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 122,
+      "collisions": 0,
+      "visible": true,
+      "sim_elapsed_s": 37.74000000000001,
+      "mode": "capture",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 3
+    }
+  },
+  {
+    "wall_s": 61.329,
+    "command": "reset",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 122,
+      "collisions": 0,
+      "visible": true,
+      "sim_elapsed_s": 37.74000000000001,
+      "mode": "capture",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 3
+    }
+  },
+  {
+    "wall_s": 66.333,
+    "command": "stop",
+    "status": {
+      "explore_policy": "rule",
+      "chase_policy": "rule",
+      "steps": 9,
+      "collisions": 0,
+      "visible": false,
+      "sim_elapsed_s": 2.754000000000019,
+      "mode": "explore",
+      "shielded_steps": 0,
+      "recovery_events": 0,
+      "search_steps": 0
+    }
+  }
+]

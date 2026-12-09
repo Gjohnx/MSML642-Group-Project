@@ -1,0 +1,329 @@
+{
+  "inspection": "offline replay of original transitions",
+  "runs": [
+    {
+      "run": "train_full_seed0",
+      "episodes": 20,
+      "updates": 2052,
+      "visited_decision_states": 76,
+      "state_coverage_percent": 7.037037037037037,
+      "updated_state_action_pairs": 178,
+      "nonzero_q_cells": 178,
+      "all_zero_rows": 1004,
+      "visited_rows_with_greedy_ties": 30,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.35671815138041596,
+      "q_max": 5.640375697305933,
+      "examples": [
+        {
+          "state_index": 858,
+          "state": [
+            1,
+            2,
+            0,
+            2,
+            2,
+            2,
+            1
+          ],
+          "q_values": [
+            5.640375697305933,
+            0.7873433212634982,
+            2.6480058716616677,
+            0.0
+          ],
+          "greedy_action": "forward"
+        },
+        {
+          "state_index": 107,
+          "state": [
+            0,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "q_values": [
+            0.3222736567097116,
+            0.2615966107304765,
+            1.1067843360557859,
+            0.21813441964597965
+          ],
+          "greedy_action": "turn_right"
+        }
+      ]
+    },
+    {
+      "run": "train_full_seed1",
+      "episodes": 20,
+      "updates": 1984,
+      "visited_decision_states": 73,
+      "state_coverage_percent": 6.7592592592592595,
+      "updated_state_action_pairs": 188,
+      "nonzero_q_cells": 188,
+      "all_zero_rows": 1007,
+      "visited_rows_with_greedy_ties": 19,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.5093049338973321,
+      "q_max": 4.374082621826703,
+      "examples": [
+        {
+          "state_index": 212,
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "q_values": [
+            4.374082621826703,
+            0.3431883126978803,
+            -0.10249126948415088,
+            0.002368958839966894
+          ],
+          "greedy_action": "forward"
+        },
+        {
+          "state_index": 107,
+          "state": [
+            0,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "q_values": [
+            0.4900745777389002,
+            0.9400173430887844,
+            0.48833606863601076,
+            0.4523990989608592
+          ],
+          "greedy_action": "turn_left"
+        }
+      ]
+    },
+    {
+      "run": "train_no_exploration_seed0",
+      "episodes": 20,
+      "updates": 2103,
+      "visited_decision_states": 66,
+      "state_coverage_percent": 6.111111111111111,
+      "updated_state_action_pairs": 168,
+      "nonzero_q_cells": 168,
+      "all_zero_rows": 1014,
+      "visited_rows_with_greedy_ties": 20,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.3332952440861252,
+      "q_max": 5.6396419201132115,
+      "examples": [
+        {
+          "state_index": 533,
+          "state": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "q_values": [
+            0.022015304751491098,
+            0.0066701294775104725,
+            0.004244783068525585,
+            5.6396419201132115
+          ],
+          "greedy_action": "stop"
+        },
+        {
+          "state_index": 67,
+          "state": [
+            0,
+            3,
+            3,
+            3,
+            1,
+            2,
+            1
+          ],
+          "q_values": [
+            -0.052493188710774116,
+            -0.052300470865284436,
+            0.48949965376015286,
+            -0.052273811596361776
+          ],
+          "greedy_action": "turn_right"
+        }
+      ]
+    },
+    {
+      "run": "train_no_exploration_seed1",
+      "episodes": 20,
+      "updates": 1929,
+      "visited_decision_states": 90,
+      "state_coverage_percent": 8.333333333333332,
+      "updated_state_action_pairs": 202,
+      "nonzero_q_cells": 202,
+      "all_zero_rows": 990,
+      "visited_rows_with_greedy_ties": 28,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.2926823185292433,
+      "q_max": 3.0382251848141264,
+      "examples": [
+        {
+          "state_index": 525,
+          "state": [
+            1,
+            1,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "q_values": [
+            3.0372654831934764,
+            0.0,
+            -0.005866014332097105,
+            -0.006060384283200177
+          ],
+          "greedy_action": "forward"
+        },
+        {
+          "state_index": 102,
+          "state": [
+            0,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "q_values": [
+            0.0,
+            0.0,
+            2.6846917711533407,
+            0.0
+          ],
+          "greedy_action": "turn_right"
+        }
+      ]
+    },
+    {
+      "run": "train_no_rediscovery_seed0",
+      "episodes": 20,
+      "updates": 2058,
+      "visited_decision_states": 87,
+      "state_coverage_percent": 8.055555555555555,
+      "updated_state_action_pairs": 192,
+      "nonzero_q_cells": 192,
+      "all_zero_rows": 993,
+      "visited_rows_with_greedy_ties": 33,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.5754422370381654,
+      "q_max": 3.0577129088277597,
+      "examples": [
+        {
+          "state_index": 814,
+          "state": [
+            1,
+            2,
+            0,
+            2,
+            1,
+            1,
+            2
+          ],
+          "q_values": [
+            3.0097294264743857,
+            -0.20109845259856546,
+            0.0,
+            0.007386616062674011
+          ],
+          "greedy_action": "forward"
+        },
+        {
+          "state_index": 102,
+          "state": [
+            0,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1
+          ],
+          "q_values": [
+            0.0,
+            0.0,
+            0.764065174045844,
+            0.0
+          ],
+          "greedy_action": "turn_right"
+        }
+      ]
+    },
+    {
+      "run": "train_no_rediscovery_seed1",
+      "episodes": 20,
+      "updates": 1870,
+      "visited_decision_states": 97,
+      "state_coverage_percent": 8.981481481481483,
+      "updated_state_action_pairs": 234,
+      "nonzero_q_cells": 234,
+      "all_zero_rows": 983,
+      "visited_rows_with_greedy_ties": 25,
+      "max_abs_replay_error": 0.0,
+      "q_min": -0.27306327498740074,
+      "q_max": 7.937324094691297,
+      "examples": [
+        {
+          "state_index": 858,
+          "state": [
+            1,
+            2,
+            0,
+            2,
+            2,
+            2,
+            1
+          ],
+          "q_values": [
+            7.937324094691297,
+            -0.1912451338495716,
+            0.0021071073922651192,
+            0.003220482167055765
+          ],
+          "greedy_action": "forward"
+        },
+        {
+          "state_index": 107,
+          "state": [
+            0,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "q_values": [
+            1.456866163981952,
+            2.4190500036633615,
+            1.3158904195939911,
+            1.4255745013338357
+          ],
+          "greedy_action": "turn_left"
+        }
+      ]
+    }
+  ]
+}
