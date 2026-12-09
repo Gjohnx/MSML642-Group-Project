@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs' / 'final'
 FIG = OUT / 'figures'
 COMMIT = 'ccf7e8e675d577dbd6c7f590db934c7033e72f69'
-SUBMISSION_TAG = 'msml642-final-submission'
+SUBMISSION_TAG = 'msml642-final-2026-12-09'
 
 doc = Document()
 section = doc.sections[0]
@@ -148,7 +148,7 @@ para('We built an interactive robot search-and-tracking task in a 16 by 12 m ind
 para('Mobile robotics, Q-learning, Gazebo, ROS 2, target tracking, interactive simulation.', 'Index Terms—')
 
 
-SUBMISSION_TAG = 'msml642-final-submission'
+SUBMISSION_TAG = 'msml642-final-2026-12-09'
 details = json.loads((OUT/'report_details.json').read_text())['policies']
 inspection = json.loads((OUT/'q_table_inspection.json').read_text())['runs']
 keys = ['full','no_exploration','no_rediscovery','random','rule']
@@ -282,7 +282,7 @@ para('This table describes module-level adaptation and additions, not a claim th
 sub('B. Changes from the proposal and early prototype')
 table(['Change','Reason and resulting scope'],[
     ['Explicit Chase, Stop and Reset','Added an exploration stage and user control over when pursuit begins; retained the original search-and-track task.'],
-    ['Learner 0.25 to 0.35 m/s; NPC 0.15 m/s','Created a closing-speed advantage after detection. Captures still require search, steering and an unobstructed gap.'],
+    ['NPC and learner speed tuning; final speeds 0.15 and 0.35 m/s','Adjusted speeds to reduce training turnaround. Equal-speed pursuit took longer in early development; the final 0.20 m/s speed advantage lets the learner close the gap after detection. Captures still require search, steering and a clear path.'],
     ['Full 360-degree lidar','Expanded obstacle sensing; the Q-table still uses front/left/right bins and rear rays support safety.'],
     ['20 training episodes per run; 120-step cap','Used a short experiment instead of the 2,000-episode default configuration. This bounds runtime and limits convergence claims.'],
     ['Rediscovery reward restrictions','Required five lost steps and capped paid rediscoveries at three to limit rapid visibility-bonus cycling.'],

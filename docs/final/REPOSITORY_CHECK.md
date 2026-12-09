@@ -38,7 +38,7 @@
    and apt package resolutions.
 2. Run the documented live checks in Docker/Gazebo. Docker was unavailable
    during this review, so this preparation is not a fresh end-to-end run.
-The revised report identifies the final artifact tag `msml642-final-submission`.
+The revised report identifies the final artifact tag `msml642-final-2026-12-09`.
 This tag is separate from the implementation revision above; it includes the
 original evidence, validation tools and the report.
 
